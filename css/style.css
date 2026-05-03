@@ -1,0 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* ─── Reset ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fff;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img, svg { display: block; }
+
+/* ─── Variables ──────────────────────────────── */
+:root {
+  --black:       #000000;
+  --dark:        #1d1d1d;
+  --gray:        #606060;
+  --mid-gray:    #5f5f5f;
+  --placeholder: #d9d9d9;
+  --white:       #ffffff;
+  --gap:         10px;
+}
+
+/* ─── GNB ────────────────────────────────────── */
+.gnb {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: #fff;
+  z-index: 100;
+}
+.gnb-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #909090; /* 기본 색상을 회색으로 변경 */
+  padding: 4px 0;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.3s ease; /* 색상 변화 부드럽게 */
+}
+
+.nav-link:hover,
+.nav-link.active { 
+  color: var(--black); /* 마우스 오버 및 활성화 시 검은색으로 변경 */
+}
+
+.nav-works   { grid-column: 1 / span 2; }
+.nav-lab     { grid-column: 3 / span 2; }
+.nav-contact { grid-column: 12 / span 1; justify-self: end; }
+
+/* ─── Page wrapper ───────────────────────────── */
+.page-wrap { padding-top: 60px; }
+
+/* ─── Page Intro (Works / Lab) ───────────────── */
+.page-intro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px 154px 120px;
+}
+.intro-ko {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.45;
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+.intro-en {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* ─── Works Grid ─────────────────────────────── */
+.works-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+/* Works item — thumbnail with title overlay on hover */
+.works-item {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--placeholder);
+  aspect-ratio: 675 / 440;
+  cursor: pointer;
+}
+.works-item .thumb-inner {
+  width: 100%; height: 100%;
+  background-color: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* dark overlay */
+.works-item .thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 30px;
+  text-align: center;
+}
+/* title inside overlay */
+.works-item .thumb-title {
+  font-size: 24px; /* h4 style approx */
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease 0.05s, transform 0.35s ease 0.05s;
+  word-break: keep-all;
+  line-height: 1.3;
+}
+.works-item .thumb-title .brand-name {
+  display: block;
+  font-size: 22px;
+  font-weight: 400;
+}
+.works-item .thumb-title .project-name {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.works-item .thumb-tag {
+  display: none; /* 삭제 요청에 따라 표시 안함 */
+}
+
+.works-item:hover .thumb-inner        { transform: scale(1.04); }
+.works-item:hover .thumb-overlay      { background: rgba(0,0,0,0.65); }
+.works-item:hover .thumb-title        { opacity: 1; transform: translateY(0); }
+
+/* ─── Lab Grid ───────────────────────────────── */
+.lab-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.lab-full {
+  width: 100%;
+  aspect-ratio: 1360 / 768;
+  background: var(--placeholder);
+  overflow: hidden;
+  position: relative;
+}
+.lab-full .thumb-inner {
+  width: 100%; height: 100%;
+  background: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.lab-full:hover .thumb-inner { transform: scale(1.02); }
+
+.lab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.lab-staggered {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.lab-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.lab-square, .lab-portrait {
+  background: var(--placeholder);
+  overflow: hidden;
+  position: relative;
+}
+.lab-square {
+  aspect-ratio: 1 / 1;
+}
+.lab-portrait.tall {
+  aspect-ratio: 9 / 16;
+}
+.lab-portrait.short {
+  aspect-ratio: 3 / 4;
+}
+.lab-square .thumb-inner,
+.lab-portrait .thumb-inner {
+  width: 100%; height: 100%;
+  background: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.lab-square:hover .thumb-inner,
+.lab-portrait:hover .thumb-inner { transform: scale(1.04); }
+
+.lab-full .thumb-inner video,
+.lab-square .thumb-inner video,
+.lab-portrait .thumb-inner video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Contact Page ───────────────────────────── */
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.contact-body {
+  flex: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo section */
+.contact-logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 160px 0 100px;
+}
+.contact-logo-wrap {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.contact-logo-area:hover .contact-logo-wrap { transform: scale(1.05); }
+
+.contact-logo-area img {
+  width: 210px;
+  height: auto;
+  transition: filter 0.3s ease;
+}
+.contact-logo-area:hover img {
+  filter: brightness(0);
+}
+
+/* Divider */
+.contact-divider {
+  width: 100%;
+  height: 1px;
+  background: #D9D9D9;
+}
+
+/* Name section */
+.contact-name-area {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-name {
+  font-size: 140px;
+  font-weight: 400;
+  color: var(--gray);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1;
+  cursor: default;
+  transition: color 0.3s ease;
+}
+.contact-name-area:hover .contact-name { color: var(--dark); }
+
+/* Email section */
+.contact-email-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 30px;
+  padding-bottom: 120px;
+}
+.contact-email {
+  font-size: 82px;
+  font-weight: 500;
+  color: var(--gray);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  position: relative;
+  transition: color 0.3s ease;
+  display: inline-block;
+  cursor: default; /* 포인터 커서 제거 */
+}
+.contact-email:hover { color: var(--dark); } /* 색상 변화만 유지하거나 필요시 이것도 제거 가능 */
+
+
+/* ─── Project Detail ─────────────────────────── */
+
+/* Draggable intro */
+.project-intro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px 40px 160px;
+}
+.project-intro-inner {
+  display: flex;
+  gap: 124px;
+  padding: 0 114px;
+  /* drag / horizontal scroll on small content */
+  user-select: none;
+}
+.project-title-col { flex: 0 0 447px; }
+.project-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.project-title .brand-name {
+  display: block;
+  font-size: 22px;
+  font-weight: 400;
+}
+.project-title .project-name {
+  display: block;
+  font-weight: 700;
+}
+.project-desc-col { flex: 0 0 561px; }
+.project-desc {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  word-break: keep-all;
+}
+.project-tags {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mid-gray);
+  line-height: 1.6;
+}
+.project-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+}
+.project-image {
+  width: 100%;
+  aspect-ratio: 708 / 4328;
+  background: var(--placeholder);
+}
+
+
+/* ═══════════════════════════════════════════════
+   TABLET  (≤ 1024px)
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+
+  .gnb-inner { padding: 0 30px; }
+
+  .page-intro { padding: 90px 30px 40px; }
+  .intro-ko   { font-size: 24px; }
+  .intro-en   { font-size: 20px; }
+
+  .works-grid { padding: 0 30px 40px; gap: 6px; }
+  .works-item .thumb-title { font-size: 16px; }
+
+  .lab-grid   { padding: 0 30px 40px; gap: 6px; }
+  .lab-row    { gap: 6px; }
+  .lab-full   { aspect-ratio: 708 / 400; }
+  .lab-square { aspect-ratio: 4 / 3; }
+  .lab-portrait.tall { aspect-ratio: 9 / 16; }
+  .lab-portrait.short { aspect-ratio: 3 / 4; }
+
+  /* Contact */
+  .contact-body { padding: 0 30px; }
+  .contact-logo-area { padding: 100px 0 60px; }
+  .contact-logo-area img { width: 142px; }
+  .contact-name-area { height: 180px; }
+  .contact-name { font-size: 80px; }
+  .contact-email-area { height: 120px; padding-top: 20px; padding-bottom: 80px; }
+  .contact-email { font-size: 44px; }
+
+  /* Project */
+  .project-intro { padding: 90px 30px 40px; }
+  .project-intro-inner {
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 61px;
+  }
+  .project-title-col { flex: none; width: 100%; }
+  .project-title       { font-size: 34px; }
+  .project-desc-col    { flex: none; width: 100%; max-width: 528px; }
+  .project-content     { padding: 0 30px 40px; }
+}
+
+
+/* ═══════════════════════════════════════════════
+   TABLET-SM  (≤ 768px)
+═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  .lab-grid   { padding: 0 20px 40px; gap: 4px; }
+  .lab-row    { gap: 4px; }
+  .lab-full   { aspect-ratio: 16 / 9; }
+  .lab-square { aspect-ratio: 1 / 1; }
+  .lab-portrait.tall { aspect-ratio: 9 / 16; }
+  .lab-portrait.short { aspect-ratio: 3 / 4; }
+
+}
+
+
+/* ═══════════════════════════════════════════════
+   MOBILE  (≤ 640px)
+═══════════════════════════════════════════════ */
+@media (max-width: 640px) {
+
+  /* GNB */
+  .gnb-inner {
+    padding: 0 20px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 40px;
+  }
+  .nav-works   { grid-column: 1 / span 1; }
+  .nav-lab     { grid-column: 2 / span 1; }
+  .nav-contact { grid-column: 6 / span 1; justify-self: end; }
+  .nav-link    { font-size: 20px; }
+
+  /* Intro */
+  .page-intro { padding: 80px 20px 70px; }
+  .intro-ko   { font-size: 22px; }
+  .intro-en   { font-size: 18px; }
+
+  /* Works — single column */
+  .works-grid {
+    padding: 0 0 60px;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .works-item { aspect-ratio: 390 / 254; }
+  .works-item .thumb-title { font-size: 16px; }
+  .works-item .thumb-overlay { padding: 18px 20px; }
+
+  /* Lab — single column */
+  .lab-grid   { padding: 0 0 60px; gap: 4px; }
+  .lab-staggered { grid-template-columns: 1fr; gap: 4px; }
+  .lab-full   { aspect-ratio: 16 / 9; }
+  .lab-row    { grid-template-columns: 1fr; gap: 4px; }
+  .lab-square { aspect-ratio: 16 / 9; }
+  .lab-portrait.tall { aspect-ratio: 9 / 16; }
+  .lab-portrait.short { aspect-ratio: 3 / 4; }
+
+  /* Contact */
+  .contact-body { padding: 0 20px; min-height: calc(100vh - 60px); }
+  .contact-logo-area { padding: 80px 0 40px; }
+  .contact-logo-area img { width: 120px; }
+  .contact-name-area { height: auto; padding: 40px 0; justify-content: center; }
+  .contact-name { font-size: 42px; white-space: normal; }
+  .contact-email-area { height: auto; padding: 20px 0 100px; justify-content: center; }
+  .contact-email { font-size: 30px; }
+
+  /* Project */
+  .project-intro { padding: 80px 20px 60px; }
+  .project-intro-inner {
+    flex-direction: column;
+    gap: 28px;
+    padding: 0;
+  }
+  .project-title-col { flex: none; }
+  .project-title     { font-size: 32px; }
+  .project-desc-col  { flex: none; }
+  .project-desc      { font-size: 16px; }
+  .project-content   { padding: 0 0 60px; }
+}
+

@@ -390,7 +390,7 @@ img, svg { display: block; }
   .lab-grid   { padding: 0 30px 40px; gap: 6px; }
   .lab-row    { gap: 6px; }
   .lab-full   { aspect-ratio: 708 / 400; }
-  .lab-square { aspect-ratio: 4 / 3; }
+  /* .lab-square { aspect-ratio: 4 / 3; } */
   .lab-portrait.tall { aspect-ratio: 9 / 16; }
   .lab-portrait.short { aspect-ratio: 3 / 4; }
 
@@ -468,7 +468,7 @@ img, svg { display: block; }
   .lab-staggered { grid-template-columns: 1fr; gap: 4px; }
   .lab-full   { aspect-ratio: 16 / 9; }
   .lab-row    { grid-template-columns: 1fr; gap: 4px; }
-  .lab-square { aspect-ratio: 16 / 9; }
+  /* .lab-square { aspect-ratio: 16 / 9; } */
   .lab-portrait.tall { aspect-ratio: 9 / 16; }
   .lab-portrait.short { aspect-ratio: 3 / 4; }
 
